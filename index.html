@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/utility.css">
+    <script src="js/script.js"></script>
+</head>
+<body>
+    <div class="container flex">
+        <div class="left">
+        <img width="40" class="invert close" src="img/close.svg" alt="">
+        <div class="home bg-grey m-2 p1 rounded">
+            <div class="spot">
+    <img class="invert" src="img/logo.svg" alt="">
+    <h2>Spotify</h2>
+</div>    
+<ul>
+    <li><img class="invert"  src="img/home.svg" alt="Home">Home</li>
+    <li><img  class="invert" src="img/search.svg" alt="Search class="invert" ">Search</li>
+</ul>
+    </div>
+    <div class="library bg-grey m-2 rounded">
+        <div class="libr">
+            <img class="invert lib" src="img/library.svg" alt="">
+           <h2>
+               Your Library
+           </h2>  
+        </div>
+           <div class="songlist">
+            <ul>
+            </ul>
+           </div>
+           <div class="footer">
+               <ul>
+                   <li><a href="">Home</a></li>
+                   <li><a href="">About</a></li>
+                   <li><a href="">Services</a></li>
+                   <li><a href="">Contact Us</a></li>
+                   <li><a href="">Other Services</a></li>
+               </ul>
+           </div>
+    </div>
+    </div>
+    <div class="right rounded"> 
+        <div class="header">
+            <div class="nav">
+                <img width="40" class="hamburger invert" src="img/hamburger.svg" alt="">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18"></path>
+</svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" color="currentColor" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18"></path>
+</svg>
+            </div>
+
+            <div class="buttons">
+                <button id="sign">Sign Up</button>
+                <button id="login">Log In</button>
+            </div>
+        </div>
+        <div class="spotify-playlist">
+            <h1>Spotify Playlist</h1>
+            <div class="cardcontainer"></div>
+<div class="playbar">
+    <div class="seekbar">
+        <div class="circle">
+        </div>
+    </div>
+    <div class="abovebar">
+        <div class="songinfo">
+
+        </div>
+        <div class="songbutton">
+            <img width="35" id="previous"  src="img/previoussong.svg" alt="">
+            <img width="35" id="play" src="img/play.svg" alt="">
+            <img width="35" id="next" src="img/nextsong.svg" alt="">
+        </div>
+        <div class="timevol">
+            <div class="songtime">
+            </div>
+            <div class="volume">
+                <img width="23" src="img/volume.svg" alt="">
+                <div class="range">
+                    <input type="range" name="volume" >
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div> 
+
+</body>
+</html>
