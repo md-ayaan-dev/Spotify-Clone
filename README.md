@@ -3,6 +3,10 @@
 An unofficial, educational music-player UI built with HTML, CSS, and vanilla
 JavaScript to learn front-end development.
 
+Built for learning while following CodeWithHarry's **Sigma Web Development
+Course** on YouTube. The layout is a practice recreation of a streaming-app
+UI; all branding in this published version is original.
+
 ## Important disclaimer
 
 - This project is **not affiliated with Spotify** (or Spotify AB) in any way.
