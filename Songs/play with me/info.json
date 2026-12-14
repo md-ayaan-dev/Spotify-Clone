@@ -1,4 +1,10 @@
 {
-    "title":"Come Play With me",
-    "description":"Songs For you"
+    "title": "Play With Me",
+    "description": "Songs For you",
+    "songs": [
+        "331music-dance-with-me.mp3",
+        "blue-come-play-with-me.mp3",
+        "Kevin MacLeod - Come Play with Me.mp3",
+        "muelia-come-with-me.mp3"
+    ]
 }

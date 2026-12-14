@@ -1,4 +1,10 @@
 {
-    "title":"Fly Away   ",
-    "description":"Songs For you"
+    "title": "Away Fly",
+    "description": "Songs For you",
+    "songs": [
+        "away fly song2.mp3",
+        "away fly song3.mp3",
+        "away fly song4.mp3",
+        "The Soundlings Fly Away.mp3"
+    ]
 }

@@ -1,4 +1,10 @@
 {
-    "title":"Finding Her",
-    "description":"Songs For you"
+    "title": "Finding her",
+    "description": "Songs For you",
+    "songs": [
+        "Finding Her.mp3",
+        "finding me.mp3",
+        "finding yourself song.mp3",
+        "finding.mp3"
+    ]
 }

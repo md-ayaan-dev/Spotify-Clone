@@ -1,4 +1,10 @@
 {
-    "title":"Love Fast",
-    "description":"Songs For you"
+    "title": "Fast Love",
+    "description": "Songs For you",
+    "songs": [
+        "Love Fast.mp3",
+        "Love Song2.mp3",
+        "Love Song3.mp3",
+        "Love Song4.mp3"
+    ]
 }

@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spotify Clone</title>
+    <title>Ayaan Music Player - Educational Project</title>
+    <meta name="description" content="Ayaan Music Player is an unofficial educational music-player UI project. It is not affiliated with Spotify, has no login or sign-up, and collects no data.">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/utility.css">
-    <script src="js/script.js"></script>
 </head>
 <body>
     <div class="container flex">
@@ -14,19 +15,19 @@
         <img width="40" class="invert close" src="img/close.svg" alt="">
         <div class="home bg-grey m-2 p1 rounded">
             <div class="spot">
-    <img class="invert" src="img/logo.svg" alt="">
-    <h2>Spotify</h2>
+    <img width="40" height="40" src="img/logo.svg" alt="Ayaan Music logo">
+    <h2>Ayaan Music</h2>
 </div>    
 <ul>
     <li><img class="invert"  src="img/home.svg" alt="Home">Home</li>
-    <li><img  class="invert" src="img/search.svg" alt="Search class="invert" ">Search</li>
+<li><img class="invert" src="img/search.svg" alt="Search">Search</li>
 </ul>
     </div>
     <div class="library bg-grey m-2 rounded">
         <div class="libr">
             <img class="invert lib" src="img/library.svg" alt="">
            <h2>
-               Your Library
+               Your Library 
            </h2>  
         </div>
            <div class="songlist">
@@ -57,12 +58,12 @@
             </div>
 
             <div class="buttons">
-                <button id="sign">Sign Up</button>
-                <button id="login">Log In</button>
+                <span class="demo-badge">Educational Demo</span>
             </div>
         </div>
-        <div class="spotify-playlist">
-            <h1>Spotify Playlist</h1>
+        <div class="playlist-section">
+            <h1>Your Playlists</h1>
+            <p class="disclaimer">Unofficial educational project &mdash; not affiliated with Spotify. No login, sign-up, or data collection. Music plays locally in your browser.</p>
             <div class="cardcontainer"></div>
 <div class="playbar">
     <div class="seekbar">
@@ -91,6 +92,6 @@
     </div>
 </div>
 </div> 
-
+<script src="js/script.js" defer></script>
 </body>
 </html>

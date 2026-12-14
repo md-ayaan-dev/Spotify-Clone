@@ -1,4 +1,14 @@
 {
-    "title":"Angry Moods",
-    "description":"Songs For you"
+    "title": "Angry Mood",
+    "description": "Songs For you",
+    "songs": [
+        "Angry Mood.mp3",
+        "Hanu Dixit - Streets Of Punjab.mp3",
+        "happy mood.mp3",
+        "Kevin MacLeod - Come Play with Me.mp3",
+        "Patrick Jordan Patrikios - Running The Night.mp3",
+        "Ryan Stasik, Kanika Moore - Love Fast.mp3",
+        "The Soundlings - Fly Away.mp3",
+        "Yotube beats.mp3"
+    ]
 }

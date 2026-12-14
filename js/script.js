@@ -17,107 +17,142 @@ return `${formattedminutes}:${formattedseconds}`;
 
 let currentsong = new Audio();
 
+
 async function main(folder) {
     currfolder = folder;
 
-    let a = await fetch(`/${folder}/`);
-    let response = await a.text();
-
-    let div = document.createElement("div");
-    div.innerHTML = response;
-
-    let as = div.getElementsByTagName("a");
-    let songs = [];
-
-    for (let index = 0; index < as.length; index++) {
-        const element = as[index];
-
-        let url = new URL(element.href);
-        let filename = url.pathname.split("/").pop();
-
-        if (filename.toLowerCase().endsWith(".mp3")) {
-            songs.push(decodeURIComponent(filename));
-        }
-    }
-    return songs;
-}
-    const playmusic = (track,pause=false)=>{
-        currentsong.src = `/${currfolder}/`+track
-         if(!pause){
-            currentsong.play()
-            play.src="img/pause.svg"
-        }
-        document.querySelector(".songinfo").innerHTML=decodeURI(track)
-        document.querySelector(".songtime").innerHTML="00:00/00:00"
-    }
-    
-    async function displayalbums(){
-    let a = await fetch(`/songs/`);
-    let response = await a.text()  
-    let div = document.createElement("div")
-    div.innerHTML=response
-    let anchors=div.getElementsByTagName("a")
-    let array=Array.from(anchors)
-for (let index = 0; index < array.length; index++) {
-    const e = array[index];
-
-let url = new URL(e.href);
-let parts = url.pathname.split("/").filter(Boolean);
-if (parts.length === 2 && parts[0] === "songs") {
-    let folder = decodeURIComponent(parts[1]);
-    let a = await fetch(`/songs/${encodeURIComponent(folder)}/info.json`);
+    let a = await fetch(`${folder}/info.json`);
     let response = await a.json();
-    // Your card code here
-    let card=document.querySelector(".cardcontainer")
-    card.innerHTML=card.innerHTML+`<div data-folder="${folder}" class="card ">
-                    <div class="play">  
-<img class="playbutton" src="img/playlist.svg" alt="">
-</div>
-<img id="cardimg" src="/songs/${folder}/cover.jpg" alt="">
-<h2>${response.title}</h2>
-<p>${response.description}</p>
-</div>`
-}
-}
-Array.from(document.getElementsByClassName("card")).forEach(e=>{
-    e.addEventListener("click",async item=>{
-        console.log('fetch songs');
-        songs =await main(`songs/${item.currentTarget.dataset.folder}`)       
-    })
-})
+
+    return response.songs;
 }
 
-async function getsong() {
-    // get list of Songs
-    songs = await main("songs/zcs")
-    sidebarSongs=[...songs]
-    playmusic(songs[0],true)
-    let songul=  document.querySelector(".songlist").getElementsByTagName("ul")[0]
-    songul.innerHTML=""
-    for (const song of songs) {
-        songul.innerHTML=songul.innerHTML +
-        `<li> <img class="invert" src="img/music.svg" alt="">
-        <div class="info">
-        <div>${song.replaceAll("%20"," ")} </div>
-        <div>Ayaan</div>
-        </div>
-        <div class="playnow">
-        <span>Play Now</span>
-        <img id="leftplay" class="invert" src="img/play.svg" alt="">
-            </div> 
-            </li>`;  
+ 
+const playmusic = (track, pause = false) => {
+    currentsong.src = `${currfolder}/` + encodeURIComponent(track);
+    if (!pause) {
+        currentsong.play().catch(error => {
+    if (error.name !== "AbortError") {
+        console.error(error);
     }
+});
+        play.src = "img/pause.svg";
+    }
+    document.querySelector(".songinfo").textContent = decodeURI(track);
+    document.querySelector(".songtime").textContent = "00:00/00:00";
+}
 
-displayalbums()
+    
+   
+async function displayalbums() {
+    let folders = [
+        "Away Fly",
+        "Fast Love",
+        "Finding her",
+        "Hanu Dxit",
+        "Happy Mood",
+        "Patrick Jordan",
+        "play with me",
+        "youtube Beats",
+        "zcs"
+    ];
 
+    let card = document.querySelector(".cardcontainer");
+    card.replaceChildren();
 
-Array.from(document.querySelector(".songlist")
-.getElementsByTagName("li")).forEach((e, index) => {
-    e.addEventListener("click", () => {
-        songs = sidebarSongs;
-        currfolder = "songs/zcs";
-        playmusic(songs[index]);
-    });
+    for (let folder of folders) {
+        let a = await fetch(`Songs/${encodeURIComponent(folder)}/info.json`);
+        let response = await a.json();
+
+        const cardEl = document.createElement("div");
+        cardEl.className = "card";
+        cardEl.dataset.folder = folder;
+
+        const playDiv = document.createElement("div");
+        playDiv.className = "play";
+        const playBtn = document.createElement("img");
+        playBtn.className = "playbutton";
+        playBtn.src = "img/playlist.svg";
+        playBtn.alt = "";
+        playDiv.appendChild(playBtn);
+
+        const cover = document.createElement("img");
+        cover.id = "cardimg";
+        cover.src = `Songs/${encodeURIComponent(folder)}/cover.webp`;
+        cover.alt = "";
+
+        const title = document.createElement("h2");
+        title.textContent = response.title;
+        const description = document.createElement("p");
+        description.textContent = response.description;
+
+        cardEl.append(playDiv, cover, title, description);
+        card.appendChild(cardEl);
+    }
+}
+function displaysongs(songlist) {
+    let songul = document.querySelector(".songlist").getElementsByTagName("ul")[0];
+
+    songul.replaceChildren();
+
+    for (const song of songlist) {
+        const li = document.createElement("li");
+
+        const icon = document.createElement("img");
+        icon.className = "invert";
+        icon.src = "img/music.svg";
+        icon.alt = "";
+
+        const info = document.createElement("div");
+        info.className = "info";
+        const nameDiv = document.createElement("div");
+        nameDiv.textContent = song.replaceAll("%20", " ");
+        const artistDiv = document.createElement("div");
+        artistDiv.textContent = "Ayaan";
+        info.append(nameDiv, artistDiv);
+
+        const playnow = document.createElement("div");
+        playnow.className = "playnow";
+        const playNowText = document.createElement("span");
+        playNowText.textContent = "Play Now";
+        const playIcon = document.createElement("img");
+        playIcon.id = "leftplay";
+        playIcon.className = "invert";
+        playIcon.src = "img/play.svg";
+        playIcon.alt = "";
+        playnow.append(playNowText, playIcon);
+
+        li.append(icon, info, playnow);
+        songul.appendChild(li);
+    }
+}
+async function getsong() {
+    songs = await main("Songs/zcs");
+    sidebarSongs = [...songs];
+    playmusic(songs[0], true);
+    displaysongs(songs);
+    displayalbums();
+let albumcontainer = document.querySelector(".cardcontainer");
+albumcontainer.addEventListener("click", async (e) => {
+    let card = e.target.closest(".card");
+    if (!card) return;
+
+    let folder = card.dataset.folder;
+
+    songs = await main(`Songs/${folder}`);
+    sidebarSongs = [...songs];
+    displaysongs(songs);
+
+    if (e.target.closest(".playbutton") && songs.length > 0) {
+        playmusic(songs[0]);
+    }
+});
+document.querySelector(".songlist").addEventListener("click", e => {
+    let li = e.target.closest("li");
+    if (!li) return;
+    let index = Array.from(li.parentElement.children).indexOf(li);
+    songs = sidebarSongs;
+    playmusic(songs[index]);
 });
 
 play.addEventListener("click",()=>{
@@ -133,7 +168,7 @@ play.addEventListener("click",()=>{
 })
 // listen for time update
 currentsong.addEventListener("timeupdate",()=>{
-    document.querySelector(".songtime").innerHTML=
+    document.querySelector(".songtime").textContent=
     `${sectomin(currentsong.currentTime)}/${sectomin(currentsong.duration)}`
     document.querySelector(".circle").style.left =
     (currentsong.currentTime/currentsong.duration) * 100 +"%";
@@ -155,18 +190,18 @@ document.querySelector(".close").addEventListener("click",e=>{
 })
 // Add Event listener for previous button
 previous.addEventListener("click",()=>{
-    let index = songs.indexOf(currentsong.src.split("/").slice(-1)[0])
+    let index = songs.indexOf(decodeURIComponent(currentsong.src.split("/").pop()));
     if((index-1)>=0){
-        playmusic(songs[index-1])
+        playmusic(songs[index-1]);
     }
-   })
+});
     // Add Event listener for next button
-    next.addEventListener("click",()=>{
-        let index = songs.indexOf(currentsong.src.split("/").slice(-1)[0])
-        if((index+1)<songs.length){
-            playmusic(songs[index+1])
-        }
-    })
+next.addEventListener("click",()=>{
+    let index = songs.indexOf(decodeURIComponent(currentsong.src.split("/").pop()));
+    if((index+1)<songs.length){
+        playmusic(songs[index+1]);
+    }
+});
     // Add Event listener for volume
     document.querySelector(".range").getElementsByTagName("input")[0]
     .addEventListener("change",(e)=>{
@@ -176,11 +211,6 @@ if(currentsong.volume>0){
     .src.replace("mute.svg" , "volume.svg")
 }
     })
-   Array.from(document.getElementsByClassName("card")).forEach(e=>{
-    e.addEventListener("click",async item=>{
-        songs = await main(`songs/${item.currentTarget.dataset.folder}` )
-    })
-   })
    document.querySelector(".volume>img").addEventListener("click",(e)=>{
     if(e.target.src.includes("volume.svg")){
        e.target.src= e.target.src.replace("volume.svg","mute.svg")
@@ -194,23 +224,6 @@ if(currentsong.volume>0){
     }
    })
 
- let cardcontainer = document.querySelector(".cardcontainer");
-
-cardcontainer.addEventListener("click", async (e) => {
-    let button = e.target.closest(".playbutton");
-
-    if (!button) return;
-
-    e.stopPropagation();
-
-    let card = button.closest(".card");
-    let folder = card.dataset.folder;
-
-    songs = await main(`songs/${folder}`);
-    if (songs.length > 0) {
-        playmusic(songs[0]);
-    }
-}); 
 
 }
 getsong()

@@ -105,7 +105,7 @@ position: relative;
     max-height: 100vh;
     overflow: scroll;
 }
-.spotify-playlist{
+.playlist-section{
     padding: 18px;
 }
 .cardcontainer{
@@ -149,30 +149,20 @@ position: relative;
     transition: all 1s ease-out;
     top: 170px;
 }
-#login{
-    width: 79px;
-    cursor: pointer;
-    border-radius: 21px;
-    color: black;
-    background-color: rgb(255, 255, 255);
-    padding: 12px;
+.demo-badge{
+    display: inline-block;
+    padding: 8px 14px;
+    color: #b3b3b3;
+    border: 1px solid #535353;
+    border-radius: 20px;
+    font-size: 13px;
     font-weight: bold;
+    white-space: nowrap;
 }
-#login:hover{
-    font-weight: bold;
-    font-size: 17px;
-}
-
-#sign{
-    cursor: pointer;
-    font-weight: bold;
-    color:rgb(156, 128, 128);
-    font-size: 15px;
-}
-#sign:hover{
-    font-weight: bold;
-    color: white;
-    font-size: 17px;
+.disclaimer{
+    color: #b3b3b3;
+    font-size: 13px;
+    margin-top: 6px;
 }
 .playbar{
     height: 52px;

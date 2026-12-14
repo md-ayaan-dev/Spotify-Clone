@@ -1,4 +1,10 @@
 {
-    "title":"Happy Mood",
-    "description":"Songs For you"
+    "title": "Happy Mood",
+    "description": "Songs For you",
+    "songs": [
+        "happy happy.mp3",
+        "happy mood.mp3",
+        "happy music.mp3",
+        "the_mountain-happy-holiday.mp3"
+    ]
 }

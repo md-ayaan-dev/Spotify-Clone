@@ -1,4 +1,11 @@
 {
-    "title":"Youtube Beats",
-    "description":"Songs For you"
+    "title": "Youtube Beats",
+    "description": "Songs For you",
+    "songs": [
+        "sub_clair-lofi-beats.mp3",
+        "the_mountain-youtube.mp3",
+        "vaitsez-vlog-vlog-beat.mp3",
+        "Yotube beats.mp3",
+        "youtube.mp3"
+    ]
 }

@@ -1,4 +1,10 @@
 {
-    "title":"Streets Of Punjab",
-    "description":"Songs For you"
+    "title": "Streets Of Punjab",
+    "description": "Songs For you",
+    "songs": [
+        "Hanu Dixit - Streets Of Punjab.mp3",
+        "Streets punjab.mp3",
+        "Streets urban 2.mp3",
+        "Streets urban rude.mp3"
+    ]
 }
