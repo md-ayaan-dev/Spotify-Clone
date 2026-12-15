@@ -2,6 +2,11 @@ console.log('Lets Write Javascript');
 let songs;
 let currfolder;
 let sidebarSongs = [];
+let currentIndex = -1;
+let playToken = 0;
+function encodePath(path){
+    return path.split("/").map(encodeURIComponent).join("/");
+}
 function sectomin(sec){
     if(isNaN(sec) || sec<0){
         return "00:00";
@@ -21,18 +26,26 @@ let currentsong = new Audio();
 async function main(folder) {
     currfolder = folder;
 
-    let a = await fetch(`${folder}/info.json`);
+    let a = await fetch(`${encodePath(folder)}/info.json`);
     let response = await a.json();
 
     return response.songs;
 }
 
  
-const playmusic = (track, pause = false) => {
-    currentsong.src = `${currfolder}/` + encodeURIComponent(track);
+const playmusic = (track, pause = false, index = -1) => {
+    if (index >= 0) {
+        currentIndex = index;
+    } else if (songs) {
+        const idx = songs.indexOf(track);
+        if (idx >= 0) currentIndex = idx;
+    }
+    const token = ++playToken;
+    currentsong.pause();
+    currentsong.src = `${encodePath(currfolder)}/` + encodeURIComponent(track);
     if (!pause) {
         currentsong.play().catch(error => {
-    if (error.name !== "AbortError") {
+    if (token === playToken && error.name !== "AbortError") {
         console.error(error);
     }
 });
@@ -40,6 +53,17 @@ const playmusic = (track, pause = false) => {
     }
     document.querySelector(".songinfo").textContent = decodeURI(track);
     document.querySelector(".songtime").textContent = "00:00/00:00";
+}
+
+function playNext() {
+    if (!songs || songs.length === 0) return;
+    currentIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % songs.length;
+    playmusic(songs[currentIndex], false, currentIndex);
+}
+function playPrevious() {
+    if (!songs || songs.length === 0) return;
+    currentIndex = currentIndex < 0 ? songs.length - 1 : (currentIndex - 1 + songs.length) % songs.length;
+    playmusic(songs[currentIndex], false, currentIndex);
 }
 
     
@@ -141,10 +165,11 @@ albumcontainer.addEventListener("click", async (e) => {
 
     songs = await main(`Songs/${folder}`);
     sidebarSongs = [...songs];
+    currentIndex = -1;
     displaysongs(songs);
 
     if (e.target.closest(".playbutton") && songs.length > 0) {
-        playmusic(songs[0]);
+        playmusic(songs[0], false, 0);
     }
 });
 document.querySelector(".songlist").addEventListener("click", e => {
@@ -152,12 +177,12 @@ document.querySelector(".songlist").addEventListener("click", e => {
     if (!li) return;
     let index = Array.from(li.parentElement.children).indexOf(li);
     songs = sidebarSongs;
-    playmusic(songs[index]);
+    playmusic(songs[index], false, index);
 });
 
 play.addEventListener("click",()=>{
     if(currentsong.paused){
-        currentsong.play()
+        currentsong.play().catch(()=>{})
         play.src="img/pause.svg"
     }
     else{
@@ -165,6 +190,10 @@ play.addEventListener("click",()=>{
         play.src="img/play.svg"
     }
     
+})
+// play next song automatically when current song ends
+currentsong.addEventListener("ended",()=>{
+    playNext();
 })
 // listen for time update
 currentsong.addEventListener("timeupdate",()=>{
@@ -190,17 +219,11 @@ document.querySelector(".close").addEventListener("click",e=>{
 })
 // Add Event listener for previous button
 previous.addEventListener("click",()=>{
-    let index = songs.indexOf(decodeURIComponent(currentsong.src.split("/").pop()));
-    if((index-1)>=0){
-        playmusic(songs[index-1]);
-    }
+    playPrevious();
 });
     // Add Event listener for next button
 next.addEventListener("click",()=>{
-    let index = songs.indexOf(decodeURIComponent(currentsong.src.split("/").pop()));
-    if((index+1)<songs.length){
-        playmusic(songs[index+1]);
-    }
+    playNext();
 });
     // Add Event listener for volume
     document.querySelector(".range").getElementsByTagName("input")[0]
