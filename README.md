@@ -1,3 +1,4 @@
+Live Demo https://md-ayaan-dev.github.io/Spotify-Clone/
 # Ayaan Music Player — Educational Project
 
 An unofficial, educational music-player UI built with HTML, CSS, and vanilla
@@ -26,13 +27,7 @@ UI; all branding in this published version is original.
 
 Serve the folder with any static file server, for example:
 
-```bash
-python -m http.server 8000
-```
 
-Then open <http://localhost:8000> in your browser. (Opening `index.html`
-via `file://` will not work, because the playlist data is loaded with
-`fetch()`.)
 
 ## Notes on media
 
